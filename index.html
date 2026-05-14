@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jayanti</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap');
+
+        :root {
+            --text-dark: #2c3e50;
+            --text-light: #596275;
+            --accent-gold: #d4af37;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: rgba(31, 38, 135, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* Hide default cursor for custom cursor on desktop */
+            cursor: none; 
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #fbc2eb, #e6dee9, #fccb90, #e3c5eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        nav a:hover {
+            color: #d63031;
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            padding: 20px;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* Premium Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 60px 80px;
+            max-width: 850px;
+            width: 100%;
+            box-shadow: 0 8px 32px 0 var(--glass-shadow);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px) rotateX(0) rotateY(0); 
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.2s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .glass-card.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0) rotateY(0);
+        }
+
+        .card-content {
+            transform: translateZ(30px);
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            min-height: 35px;
+        }
+
+        .type-cursor {
+            animation: blink 0.8s infinite;
+            color: #d63031;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .highlight {
+            color: #d63031;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .decor-line {
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 0 auto 30px auto;
+        }
+
+        .signature {
+            margin-top: 40px;
+            text-align: right;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+        }
+
+        /* JS CUSTOM CURSOR */
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d63031;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            z-index: 9999;
+            mix-blend-mode: multiply;
+        }
+
+        .custom-cursor.hovering {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(214, 48, 49, 0.1);
+            border-color: rgba(214, 48, 49, 0.5);
+        }
+
+        /* JS CLICK HEARTS */
+        .click-heart {
+            position: fixed;
+            color: #d63031;
+            font-size: 20px;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: floatHeart 1.5s ease-out forwards;
+            z-index: 9998;
+        }
+
+        @keyframes floatHeart {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+            50% { transform: translate(-50%, -100px) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -150px) scale(1); }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: var(--text-dark);
+            text-decoration: none;
+            animation: bounce 2s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* =========================================
+           RESPONSIVE MEDIA QUERIES
+           ========================================= */
+
+        /* For Tablets and smaller laptops */
+        @media (max-width: 900px) {
+            h1 { font-size: 3.5rem; }
+            h2 { font-size: 2.2rem; }
+            .glass-card {
+                padding: 40px 50px;
+            }
+        }
+
+        /* For Mobile Phones */
+        @media (max-width: 600px) {
+            * {
+                cursor: auto; /* Restore default cursor for touch devices */
+            }
+            
+            .custom-cursor {
+                display: none; /* Hide custom cursor entirely on mobile */
+            }
+
+            nav {
+                padding: 15px 20px;
+                gap: 15px;
+            }
+            
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .glass-card {
+                padding: 30px 25px;
+                border-radius: 20px;
+                margin-top: 40px; /* Make room for wrapped nav */
+            }
+
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 1.8rem; margin-bottom: 15px; }
+            p { font-size: 1rem; line-height: 1.6; margin-bottom: 15px; }
+            
+            .subtitle {
+                font-size: 1.1rem;
+                min-height: 50px; /* Extra height if text wraps */
+                margin-bottom: 20px;
+            }
+            
+            .decor-line { margin: 0 auto 20px auto; }
+            .signature { font-size: 1.3rem; margin-top: 25px; }
+            .scroll-down { bottom: 15px; }
+        }
+
+        /* For very small Mobile Phones */
+        @media (max-width: 400px) {
+            nav { gap: 10px; }
+            nav a { font-size: 0.75rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            .glass-card { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor Element -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <nav>
+        <a href="#welcome" class="hover-target">Home</a>
+        <a href="#mentor" class="hover-target">The Mentor</a>
+        <a href="#joy" class="hover-target">The Joy</a>
+        <a href="#note" class="hover-target">A Note</a>
+    </nav>
+
+    <!-- Page 1: Welcome -->
+    <section id="welcome">
+        <div class="glass-card">
+            <div class="card-content">
+                <h1 class="hover-target">Jayanti</h1>
+                <div class="decor-line"></div>
+                <!-- ID added for JS Typewriter effect -->
+                <p class="subtitle"><span id="typewriter"></span><span class="type-cursor">|</span></p>
+                <p>Welcome to a small space built to appreciate an incredible mentor and guide.</p>
+            </div>
+        </div>
+        <a href="#mentor" class="scroll-down hover-target">↓</a>
+    </section>
+
+    <!-- Page 2: The JEE Phase -->
+    <section id="mentor">
+        <div class="glass-card">
+            <div class="card-content">
+                <h2 class="hover-target">The Mentor's Journey</h2>
+                <div class="decor-line"></div>
+                <p>The JEE phase was a storm of pressure and uncertainty. But in the middle of all that chaos, you were my anchor. You didn't just teach the syllabus; you nurtured my confidence when it was at its lowest.</p>
+                <p>Whenever I felt stuck or overwhelmed, you never forced a single path. Instead, you always laid out <span class="highlight hover-target">great options</span> for me, empowering me to choose the best way forward. The resilience I have today is a direct result of your guidance.</p>
+            </div>
+        </div>
+        <a href="#joy" class="scroll-down hover-target">↓</a>
+    </section>
+
+    <!-- Page 3: The Cheer & Joy -->
+    <section id="joy">
+        <div class="glass-card">
+            <div class="card-content">
+                <h2 class="hover-target">A Source of Constant Joy</h2>
+                <div class="decor-line"></div>
+                <p>Your impact goes far beyond the classroom. You have this beautiful, effortless ability to just make things better. No matter how tough a day is, you <span class="highlight hover-target">always cheer me up</span>.</p>
+                <p>It’s your warmth, your radiant energy, and your unending patience that make you so incredibly special. You bring a light into my life that I deeply cherish, and I look up to you not just as a teacher, but as an incredible human being.</p>
+            </div>
+        </div>
+        <a href="#note" class="scroll-down hover-target">↓</a>
+    </section>
+
+    <!-- Page 4: The Affection -->
+    <section id="note">
+        <div class="glass-card">
+            <div class="card-content">
+                <h2 class="hover-target">More Than Admiration</h2>
+                <div class="decor-line"></div>
+                <p>I built this because standard words just don't capture how much you mean to me. I wanted to create something beautiful, just for you, to let you know that you are someone who matter to me immensely.</p>
+                <p>Thank you for being you. Thank you for the guidance, the smiles, and the unwavering support. I hope I can always be someone who makes you proud.</p>
+                <div class="signature hover-target">Yours always,<br>Nazar</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* ---------------------------------------------------
+           1. Intersection Observer (Fade in on scroll)
+        --------------------------------------------------- */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), 150);
+                }
+            });
+        }, { threshold: 0.2 }); // Lowered threshold slightly for better mobile triggering
+
+        document.querySelectorAll('.glass-card').forEach(card => observer.observe(card));
+
+
+        /* ---------------------------------------------------
+           2. Typewriter Effect
+        --------------------------------------------------- */
+        const textToType = "Guiding Light. Inspiring Growth. Cherished Connections.";
+        let i = 0;
+        function typeWriter() {
+            if (i < textToType.length) {
+                document.getElementById("typewriter").innerHTML += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, 80); 
+            }
+        }
+        setTimeout(typeWriter, 1000);
+
+
+        /* ---------------------------------------------------
+           3. Custom Glowing Cursor (Desktop Only)
+        --------------------------------------------------- */
+        const cursor = document.getElementById('cursor');
+        
+        // Only run cursor logic if it's not a touch device (screen > 600px)
+        if (window.innerWidth > 600) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            document.querySelectorAll('.hover-target').forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+            });
+        }
+
+        /* ---------------------------------------------------
+           4. Interactive 3D Tilt Effect on Cards (Desktop Only)
+        --------------------------------------------------- */
+        if (window.innerWidth > 600) {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    if(!card.classList.contains('visible')) return;
+
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; 
+                    const y = e.clientY - rect.top;  
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(0)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    if(card.classList.contains('visible')) {
+                        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
+                    }
+                });
+            });
+        }
+
+        /* ---------------------------------------------------
+           5. Floating Hearts on Click (Works everywhere!)
+        --------------------------------------------------- */
+        document.addEventListener('click', (e) => {
+            // Don't spawn hearts if clicking a link
+            if(e.target.tagName.toLowerCase() === 'a') return;
+
+            const heart = document.createElement('div');
+            heart.classList.add('click-heart');
+            heart.innerHTML = '❤'; 
+            
+            // Adjust for touch events vs mouse events
+            let clientX = e.clientX;
+            let clientY = e.clientY;
+
+            heart.style.left = clientX + 'px';
+            heart.style.top = clientY + 'px';
+            
+            const colors = ['#d63031', '#ff7675', '#d4af37', '#e84393'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 1500);
+        });
+
+    </script>
+</body>
+</html>
